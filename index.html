@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智格 · 智能成交平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================ NAVBAR ============================================================ -->
+<header class="nav-wrapper" id="navbar">
+  <nav class="nav-inner">
+    <div class="nav-logo">
+      <!-- [LOGO PLACEHOLDER] 后续替换为实际品牌 SVG/PNG -->
+      <div class="logo-placeholder">
+        <span class="logo-diamond">◆</span>
+        <span class="logo-wordmark">智格</span>
+      </div>
+    </div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#hero"       class="nav-link active">主页</a></li>
+      <li><a href="#features"   class="nav-link">功能介绍</a></li>
+      <li><a href="#cases"      class="nav-link">案例</a></li>
+      <li><a href="#experience" class="nav-link">体验</a></li>
+      <li><a href="#about"      class="nav-link">关于我们</a></li>
+      <li><a href="#feedback"   class="nav-link">反馈</a></li>
+    </ul>
+    <div class="nav-actions" id="navActions">
+      <a href="#download" class="btn-nav-download">下载</a>
+      <a href="login.html" class="btn-nav-login" id="btnLogin">登录</a>
+      <div class="nav-user" id="navUser" style="display:none">
+        <img class="nav-avatar" id="navAvatar" src="" alt="头像" />
+        <span class="nav-username" id="navUsername"></span>
+        <div class="nav-user-dropdown">
+          <a href="#" class="nav-dropdown-item">👤 个人中心</a>
+          <div class="nav-dropdown-sep"></div>
+          <button class="nav-dropdown-item danger" id="btnLogout">退出登录</button>
+        </div>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ============================================================ HERO ============================================================ -->
+<section class="hero-section" id="hero">
+  <div class="hero-bg-dots"></div>
+  <div class="container hero-container">
+    <div class="hero-copy">
+      <div class="hero-badge"><span class="badge-dot"></span>智能成交新范式</div>
+      <h1 class="hero-title">
+        让每一笔成交<br /><em>更有温度，更有把握</em>
+      </h1>
+      <p class="hero-subtitle">
+        <!-- [副标题 PLACEHOLDER] 建议 20–40 字，简述产品核心价值主张 -->
+        [副标题待填入：简洁描述产品核心价值，建议 20–40 字]
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">立即体验</a>
+        <a href="#features"   class="btn-ghost">了解功能 <span class="arrow">→</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="12000">0</span><span class="stat-unit">+</span>
+          <p class="stat-label">活跃用户</p>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span><span class="stat-unit">%</span>
+          <p class="stat-label">用户满意度</p>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="320">0</span><span class="stat-unit">万+</span>
+          <p class="stat-label">累计成交额</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧实时成交看板 -->
+    <div class="hero-visual">
+      <div class="hero-dashboard">
+        <div class="dashboard-titlebar">
+          <span class="traffic-light tl-red"></span>
+          <span class="traffic-light tl-yellow"></span>
+          <span class="traffic-light tl-green"></span>
+          <span class="dashboard-label">实时成交看板</span>
+          <span class="live-pill">● LIVE</span>
+        </div>
+        <div class="dashboard-chart">
+          <canvas id="sparkCanvas" width="420" height="90"></canvas>
+        </div>
+        <div class="dashboard-ticker-wrap">
+          <ul class="dashboard-ticker" id="heroTicker"></ul>
+        </div>
+        <div class="dashboard-kpi-row">
+          <div class="kpi-cell">
+            <span class="kpi-label">今日成交</span>
+            <span class="kpi-val" id="heroKpi1">¥ --</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">转化率</span>
+            <span class="kpi-val" id="heroKpi2">-- %</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">客单价</span>
+            <span class="kpi-val" id="heroKpi3">¥ --</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FEATURES — Bento Grid ============================================================ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">功能介绍</span>
+      <h2 class="section-title">一个平台，覆盖成交全链路</h2>
+      <p class="section-desc">
+        <!-- [功能区描述 PLACEHOLDER] 建议 30–50 字 -->
+        [功能区描述待填入：概括平台核心能力，建议 30–50 字]
+      </p>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card f1 reveal">
+        <div class="bento-icon-wrap"><span class="bento-icon">📊</span></div>
+        <h3 class="bento-title"><!-- [功能标题 1] -->[功能标题 1]</h3>
+        <p class="bento-desc"><!-- [功能描述 1] -->[功能详细说明，建议 20–40 字，突出核心价值]</p>
+        <span class="bento-tag">核心功能</span>
+      </div>
+      <div class="bento-card f2 reveal">
+        <div class="bento-icon-wrap"><span class="bento-icon">🤖</span></div>
+        <h3 class="bento-title"><!-- [功能标题 2] -->[功能标题 2]</h3>
+        <p class="bento-desc"><!-- [功能描述 2] -->[功能详细说明，建议 20–40 字]</p>
+      </div>
+      <!-- 右侧动态滚动数据卡：后续对接桌面端软件实时成交数据 -->
+      <div class="bento-card f3 data-tickercard reveal">
+        <div class="ticker-cardheader">
+          <span class="live-pill">● LIVE</span>
+          <span class="ticker-card-title">桌面端实时成交数据</span>
+        </div>
+        <ul class="data-ticker-list" id="featureTickerList"></ul>
+        <div class="ticker-card-footer">
+          <span>今日累计</span>
+          <strong id="featureTickerTotal">¥ 0</strong>
+        </div>
+      </div>
+      <div class="bento-card f4 reveal">
+        <div class="bento-icon-wrap"><span class="bento-icon">🔔</span></div>
+        <h3 class="bento-title"><!-- [功能标题 4] -->[功能标题 4]</h3>
+        <p class="bento-desc"><!-- [功能描述 4] -->[功能详细说明，建议 20–40 字]</p>
+      </div>
+      <div class="bento-card f5 reveal">
+        <div class="bento-icon-wrap"><span class="bento-icon">📱</span></div>
+        <h3 class="bento-title"><!-- [功能标题 5] -->[功能标题 5]</h3>
+        <p class="bento-desc"><!-- [功能描述 5] -->[功能详细说明，建议 20–40 字]</p>
+        <div class="bento-img-placeholder">[功能示意图占位]</div>
+      </div>
+      <div class="bento-card f6 reveal">
+        <div class="bento-icon-wrap"><span class="bento-icon">🔒</span></div>
+        <h3 class="bento-title"><!-- [功能标题 6] -->[功能标题 6]</h3>
+        <p class="bento-desc"><!-- [功能描述 6] -->[功能详细说明，建议 20–40 字]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CASES ============================================================ -->
+<section class="cases-section" id="cases">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">案例</span>
+      <h2 class="section-title">他们已用智格达成更好成交</h2>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <span class="case-industry"><!-- [行业标签] -->[行业标签]</span>
+        <h4 class="case-name"><!-- [客户名称] -->[客户 / 团队名称]</h4>
+        <p class="case-result"><!-- [核心数据] -->[核心数据结果，如：30 天成交额提升 45%]</p>
+        <p class="case-desc"><!-- [案例描述] -->[简短描述使用场景与收益，建议 30–50 字]</p>
+        <a href="#" class="case-link">查看详情 →</a>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-industry"><!-- [行业标签] -->[行业标签]</span>
+        <h4 class="case-name"><!-- [客户名称] -->[客户 / 团队名称]</h4>
+        <p class="case-result"><!-- [核心数据] -->[核心数据结果]</p>
+        <p class="case-desc"><!-- [案例描述] -->[简短描述使用场景与收益，建议 30–50 字]</p>
+        <a href="#" class="case-link">查看详情 →</a>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-industry"><!-- [行业标签] -->[行业标签]</span>
+        <h4 class="case-name"><!-- [客户名称] -->[客户 / 团队名称]</h4>
+        <p class="case-result"><!-- [核心数据] -->[核心数据结果]</p>
+        <p class="case-desc"><!-- [案例描述] -->[简短描述使用场景与收益，建议 30–50 字]</p>
+        <a href="#" class="case-link">查看详情 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ EXPERIENCE CTA ============================================================ -->
+<section class="experience-section" id="experience">
+  <div class="container">
+    <div class="experience-card reveal">
+      <h2 class="exp-title">准备好了吗？</h2>
+      <p class="exp-desc">
+        <!-- [体验区描述 PLACEHOLDER] 建议 20–40 字 -->
+        [体验区引导文字待填入，建议 20–40 字]
+      </p>
+      <a href="#tutorial" class="btn-primary">免费开始体验</a>
+      <!-- [产品截图 / 演示视频 PLACEHOLDER] -->
+      <div class="exp-demoplaceholder">[产品截图 / 演示视频占位]</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOW IT WORKS —3 步流程 ============================================================ -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">操作流程</span>
+      <h2 class="section-title">三步上手，即刻出单</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon-wrap"><span class="step-icon">⚙️</span></div>
+        <h3 class="step-title"><!-- [步骤 1 标题] -->[步骤 1 标题]</h3>
+        <p class="step-desc"><!-- [步骤 1 描述] -->[步骤 1 操作说明，建议 20–40 字]</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon-wrap"><span class="step-icon">🎯</span></div>
+        <h3 class="step-title"><!-- [步骤 2 标题] -->[步骤 2 标题]</h3>
+        <p class="step-desc"><!-- [步骤 2 描述] -->[步骤 2 操作说明，建议 20–40 字]</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon-wrap"><span class="step-icon">📈</span></div>
+        <h3 class="step-title"><!-- [步骤 3 标题] -->[步骤 3 标题]</h3>
+        <p class="step-desc"><!-- [步骤 3 描述] -->[步骤 3 操作说明，建议 20–40 字]</p>
+      </div>
+    </div>
+    <!-- [操作演示 PLACEHOLDER] 后续替换为 GIF / 嵌入式视频 / 交互式 Demo -->
+    <div class="steps-demoarea reveal">
+      <div class="demo-placeholder">
+        <span class="demo-play-icon">▶</span>
+        <span>[产品操作演示视频占位]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ HIGHLIGHTS — 核心亮点 ============================================================ -->
+<section class="highlights-section" id="highlights">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">核心亮点</span>
+      <h2 class="section-title">为什么选择智格</h2>
+      <p class="section-desc">
+        <!-- [亮点区描述 PLACEHOLDER] 建议 30–50 字 -->
+        [亮点区描述待填入，建议 30–50 字]
+      </p>
+    </div>
+    <div class="highlights-bento">
+      <div class="hl-card hl-large reveal">
+        <div class="hl-icon">⚡</div>
+        <h3 class="hl-title"><!-- [亮点 1 标题] -->[亮点 1 标题]</h3>
+        <p class="hl-desc"><!-- [亮点 1 描述] -->[亮点详细说明，建议 30–60 字，突出差异化优势]</p>
+        <div class="hl-img-placeholder">[亮点配图占位]</div>
+      </div>
+      <div class="hl-card hl-sm reveal">
+        <div class="hl-icon">🧠</div>
+        <h3 class="hl-title"><!-- [亮点 2 标题] -->[亮点 2 标题]</h3>
+        <p class="hl-desc"><!-- [亮点 2 描述] -->[亮点详细说明，建议 20–40 字]</p>
+      </div>
+      <div class="hl-card hl-sm reveal">
+        <div class="hl-icon">🔗</div>
+        <h3 class="hl-title"><!-- [亮点 3 标题] -->[亮点 3 标题]</h3>
+        <p class="hl-desc"><!-- [亮点 3 描述] -->[亮点详细说明，建议 20–40 字]</p>
+      </div>
+      <div class="hl-card hl-wide reveal">
+        <div class="hl-icon">📦</div>
+        <h3 class="hl-title"><!-- [亮点 4 标题] -->[亮点 4 标题]</h3>
+        <p class="hl-desc"><!-- [亮点 4 描述] -->[亮点详细说明，建议 20–60 字]</p>
+      </div>
+      <div class="hl-card hl-sm reveal">
+        <div class="hl-icon">🌐</div>
+        <h3 class="hl-title"><!-- [亮点 5 标题] -->[亮点 5 标题]</h3>
+        <p class="hl-desc"><!-- [亮点 5 描述] -->[亮点详细说明，建议 20–40 字]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TESTIMONIALS — 自动横向滚动 ============================================================ -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">用户评价</span>
+      <h2 class="section-title">他们这样说</h2>
+    </div>
+  </div>
+  <div class="testi-trackouter">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★</div>
+        <p class="testi-quote"><!-- [评价 1] -->"[用户评价内容，建议 40–80 字，真实感强的第一人称叙述]"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">用</div>
+          <div>
+            <p class="testi-name"><!-- [用户名] -->[用户姓名]</p>
+            <p class="testi-role"><!-- [职位] -->[职位 · 所在行业]</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote"><!-- [评价 2] -->"[用户评价内容，建议 40–80 字]"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">用</div>
+          <div>
+            <p class="testi-name"><!-- [用户名] -->[用户姓名]</p>
+            <p class="testi-role"><!-- [职位] -->[职位 · 所在行业]</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-quote"><!-- [评价 3] -->"[用户评价内容，建议 40–80 字]"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">用</div>
+          <div>
+            <p class="testi-name"><!-- [用户名] -->[用户姓名]</p>
+            <p class="testi-role"><!-- [职位] -->[职位 · 所在行业]</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★</div>
+        <p class="testi-quote"><!-- [评价 4] -->"[用户评价内容，建议 40–80 字]"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">用</div>
+          <div>
+            <p class="testi-name"><!-- [用户名] -->[用户姓名]</p>
+            <p class="testi-role"><!-- [职位] -->[职位 · 所在行业]</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★</div>
+        <p class="testi-quote"><!-- [评价 5] -->"[用户评价内容，建议 40–80 字]"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">用</div>
+          <div>
+            <p class="testi-name"><!-- [用户名] -->[用户姓名]</p>
+            <p class="testi-role"><!-- [职位] -->[职位 · 所在行业]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT============================================================ -->
+<section class="about-section" id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="section-tag">关于我们</span>
+      <h2 class="section-title"><!-- [公司/团队标题] -->[公司 / 团队名称及定位]</h2>
+      <p class="about-desc">
+        <!-- [公司介绍 PLACEHOLDER] 建议 80–150 字 -->
+        [公司 / 团队介绍待填入：创立背景、核心使命、团队构成等，建议 80–150 字]
+      </p>
+      <a href="#" class="btn-ghost">了解更多 →</a>
+    </div>
+    <div class="about-visual reveal">
+      <!-- [关于我们配图 PLACEHOLDER] -->
+      <div class="about-img-placeholder">[团队 / 办公室配图占位]</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TUTORIAL SECTION ============================================================ -->
+<section class="tutorial-section" id="tutorial">
+
+  <!-- ① 产品 Hero —— 深色全宽，类 Linear 产品页 -->
+  <div class="tut-hero">
+    <div class="tut-hero-bg-grid"></div>
+    <div class="container tut-hero-container">
+
+      <!-- 顶部产品标识行 -->
+      <div class="tut-hero-eyebrow reveal">
+        <span class="tut-eyebrow-logo">
+          <span class="logo-diamond" style="color:#5ecfcf">◆</span>
+          <span style="color:#fff;font-weight:600">智格</span>
+        </span>
+        <span class="tut-eyebrow-sep">/</span>
+        <span class="tut-eyebrow-product">智能填表</span>
+        <span class="tut-eyebrow-badge">Beta</span>
+      </div>
+
+      <!-- 主标题区 -->
+      <div class="tut-hero-copy reveal">
+        <h1 class="tut-hero-title">
+          把重复填表<br />
+          <em>变成一键完成</em>
+        </h1>
+        <p class="tut-hero-desc">
+          上传任意 Word / Excel / PDF 模板，导入数据，智格 AI 自动匹配字段、批量生成——
+          从小时级缩短到秒级。
+        </p>
+        <div class="tut-hero-cta">
+          <a href="#tutorial-download" class="btn-primary">免费下载客户端</a>
+          <a href="#tutStep1" class="tut-hero-ghost">
+            <span class="tut-play-circle">▶</span>
+            查看使用流程
+          </a>
+        </div>
+        <div class="tut-hero-meta">
+          <span>✓ 免费使用</span>
+          <span>✓ 本地运行，数据不上云</span>
+          <span>✓ Windows &amp; macOS</span>
+        </div>
+      </div>
+
+      <!-- 右侧视频卡片 -->
+      <div class="tut-video-wrap reveal">
+        <div class="tut-video-card">
+          <div class="tut-video-titlebar">
+            <span class="traffic-light tl-red"></span>
+            <span class="traffic-light tl-yellow"></span>
+            <span class="traffic-light tl-green"></span>
+            <span class="tut-video-label">产品演示视频</span>
+            <span class="live-pill" style="margin-left:auto">● DEMO</span>
+          </div>
+          <div class="tut-video-body">
+            <video id="tutVideo" class="tut-video-el" preload="metadata" poster="">
+              <source src="assets/demo.mp4" type="video/mp4" />
+            </video>
+            <button class="tut-play-btn" id="tutPlayBtn" aria-label="播放">
+              <span class="tut-play-icon">▶</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据统计条 -->
+      <div class="tut-hero-stats reveal">
+        <div class="tut-stat">
+          <span class="tut-stat-num">200<span class="tut-stat-unit">+</span></span>
+          <span class="tut-stat-label">内置模板</span>
+        </div>
+        <div class="tut-stat-sep"></div>
+        <div class="tut-stat">
+          <span class="tut-stat-num">95<span class="tut-stat-unit">%+</span></span>
+          <span class="tut-stat-label">字段识别准确率</span>
+        </div>
+        <div class="tut-stat-sep"></div>
+        <div class="tut-stat">
+          <span class="tut-stat-num">10<span class="tut-stat-unit">x</span></span>
+          <span class="tut-stat-label">效率提升</span>
+        </div>
+        <div class="tut-stat-sep"></div>
+        <div class="tut-stat">
+          <span class="tut-stat-num">0</span>
+          <span class="tut-stat-label">数据上传服务器</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ② 产品能力三列亮点条（深色区底部过渡） -->
+  <div class="tut-capability-bar reveal">
+    <div class="container tut-cap-inner">
+      <div class="tut-cap-item">
+        <span class="tut-cap-icon">⚡</span>
+        <div>
+          <p class="tut-cap-title">批量填写引擎</p>
+          <p class="tut-cap-desc">一次导入，生成数百份独立文件</p>
+        </div>
+      </div>
+      <div class="tut-cap-div"></div>
+      <div class="tut-cap-item">
+        <span class="tut-cap-icon">🤖</span>
+        <div>
+          <p class="tut-cap-title">AI 字段推理</p>
+          <p class="tut-cap-desc">字段名不一致？AI 自动映射</p>
+        </div>
+      </div>
+      <div class="tut-cap-div"></div>
+      <div class="tut-cap-item">
+        <span class="tut-cap-icon">🛡️</span>
+        <div>
+          <p class="tut-cap-title">本地隐私保护</p>
+          <p class="tut-cap-desc">全程离线处理，数据不出本机</p>
+        </div>
+      </div>
+      <div class="tut-cap-div"></div>
+      <div class="tut-cap-item">
+        <span class="tut-cap-icon">📄</span>
+        <div>
+          <p class="tut-cap-title">格式完整保留</p>
+          <p class="tut-cap-desc">导出原格式，签章样式不变形</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 选择模板模块 -->
+  <div class="tut-step-block tut-step-alt" id="tutStep1">
+    <div class="container tut-step-grid">
+      <div class="tut-step-copy reveal">
+        <div class="tut-step-badge">STEP 01</div>
+        <h3 class="tut-block-title">选择或上传模板</h3>
+        <p class="tut-block-desc">从智格内置模板库中挑选，或直接上传你自己的 Word / Excel / PDF 文件。系统自动解析字段结构，无需手动配置。</p>
+        <ul class="tut-feature-list">
+          <li><span class="tut-feat-dot"></span>内置 200+ 常用模板</li>
+          <li><span class="tut-feat-dot"></span>支持拖拽上传</li>
+          <li><span class="tut-feat-dot"></span>自动识别表头与填写区域</li>
+        </ul>
+      </div>
+      <div class="tut-step-anim reveal" id="animStep1">
+        <div class="tut-anim-card">
+          <div class="anim-template-picker">
+            <div class="anim-picker-header">
+              <span class="anim-label">选择模板</span>
+              <span class="anim-badge">200+ 模板</span>
+            </div>
+            <div class="anim-template-grid" id="animTemplateGrid">
+              <div class="anim-tpl active" data-name="入职登记表">📋 入职登记表</div>
+              <div class="anim-tpl" data-name="报销申请单">🧾 报销申请单</div>
+              <div class="anim-tpl" data-name="出差申请表">✈️ 出差申请表</div>
+              <div class="anim-tpl" data-name="绩效考核表">📊 绩效考核表</div>
+              <div class="anim-tpl" data-name="合同签署表">📝 合同签署表</div>
+              <div class="anim-tpl" data-name="库存盘点表">📦 库存盘点表</div>
+            </div>
+            <div class="anim-picker-footer">
+              <div class="anim-upload-btn">⬆ 上传自定义模板</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 数据填充模块 -->
+  <div class="tut-step-block" id="tutStep2">
+    <div class="container tut-step-grid tut-step-grid-rev">
+      <div class="tut-step-anim reveal" id="animStep2">
+        <div class="tut-anim-card">
+          <div class="anim-fill-demo">
+            <div class="anim-fill-header">
+              <span class="anim-label">智能填充中</span>
+              <span class="anim-live-dot"></span>
+            </div>
+            <div class="anim-form-rows" id="animFormRows">
+              <div class="anim-form-row">
+                <span class="anim-field-name">字段 1</span>
+                <span class="anim-field-val" data-val="—"></span>
+              </div>
+              <div class="anim-form-row">
+                <span class="anim-field-name">字段 2</span>
+                <span class="anim-field-val" data-val="—"></span>
+              </div>
+              <div class="anim-form-row">
+                <span class="anim-field-name">字段 3</span>
+                <span class="anim-field-val" data-val="—"></span>
+              </div>
+              <div class="anim-form-row">
+                <span class="anim-field-name">字段 4</span>
+                <span class="anim-field-val" data-val="—"></span>
+              </div>
+              <div class="anim-form-row">
+                <span class="anim-field-name">字段 5</span>
+                <span class="anim-field-val" data-val="—"></span>
+              </div>
+            </div>
+            <div class="anim-fill-progress">
+              <div class="anim-progress-bar" id="animProgressBar"></div>
+            </div>
+            <div class="anim-fill-status" id="animFillStatus">识别字段中…</div>
+          </div>
+        </div>
+      </div>
+      <div class="tut-step-copy reveal">
+        <div class="tut-step-badge">STEP 02</div>
+        <h3 class="tut-block-title">导入数据，自动填充</h3>
+        <p class="tut-block-desc">将你的数据源（Excel 表格、CSV 文件或手动输入）导入智格，AI 自动匹配字段并完成填写，秒级响应。</p>
+        <ul class="tut-feature-list">
+          <li><span class="tut-feat-dot"></span>支持 Excel / CSV 批量导入</li>
+          <li><span class="tut-feat-dot"></span>字段智能匹配，容错率高</li>
+          <li><span class="tut-feat-dot"></span>实时预览填写效果</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 立即办公按钮 -->
+  <div class="tut-cta-row reveal">
+    <div class="container tut-cta-inner">
+      <p class="tut-cta-hint">已了解流程？立刻下载客户端，开始你的第一次智能填表。</p>
+      <div class="tut-cta-btns">
+        <a href="../experience/index.html" class="btn-primary">立即办公 →</a>
+        <a href="#tut-templates" class="btn-ghost">查看模板库 <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+  <!-- 6. 模板展示翻页动画 -->
+  <div class="tut-templates" id="tut-templates">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">模板展示</span>
+        <h2 class="section-title">不同行业，开箱即用</h2>
+        <p class="section-desc">选择你所在的行业，查看智格自动填写完成的真实模板效果。后续将持续上传更多用户案例。</p>
+      </div>
+
+      <!-- 行业 Tab 布局 -->
+      <div class="tmpl-shell reveal">
+
+        <!-- 左侧行业导航 -->
+        <nav class="tmpl-nav" id="tmplNav" aria-label="行业分类">
+          <button class="tmpl-nav-btn active" data-industry="hr">
+            <span class="tmpl-nav-icon">👥</span>
+            <span class="tmpl-nav-text">
+              <span class="tmpl-nav-label">人力资源</span>
+              <span class="tmpl-nav-count">3 份模板</span>
+            </span>
+          </button>
+          <button class="tmpl-nav-btn" data-industry="finance">
+            <span class="tmpl-nav-icon">💰</span>
+            <span class="tmpl-nav-text">
+              <span class="tmpl-nav-label">财务报销</span>
+              <span class="tmpl-nav-count">3 份模板</span>
+            </span>
+          </button>
+          <button class="tmpl-nav-btn" data-industry="admin">
+            <span class="tmpl-nav-icon">🏢</span>
+            <span class="tmpl-nav-text">
+              <span class="tmpl-nav-label">行政办公</span>
+              <span class="tmpl-nav-count">3 份模板</span>
+            </span>
+          </button>
+          <button class="tmpl-nav-btn" data-industry="medical">
+            <span class="tmpl-nav-icon">🏥</span>
+            <span class="tmpl-nav-text">
+              <span class="tmpl-nav-label">医疗健康</span>
+              <span class="tmpl-nav-count">2 份模板</span>
+            </span>
+          </button>
+          <button class="tmpl-nav-btn" data-industry="edu">
+            <span class="tmpl-nav-icon">🎓</span>
+            <span class="tmpl-nav-text">
+              <span class="tmpl-nav-label">教育培训</span>
+              <span class="tmpl-nav-count">2 份模板</span>
+            </span>
+          </button>
+          <button class="tmpl-nav-btn" data-industry="ecom">
+            <span class="tmpl-nav-icon">📦</span>
+            <span class="tmpl-nav-text">
+              <span class="tmpl-nav-label">电商物流</span>
+              <span class="tmpl-nav-count">2 份模板</span>
+            </span>
+          </button>
+          <div class="tmpl-nav-upload">
+            <span class="tmpl-upload-hint">你的模板也可以展示在这里</span>
+            <a href="#tutorial-download" class="tmpl-upload-link">上传模板 →</a>
+          </div>
+        </nav>
+
+        <!-- 右侧展示主区 -->
+        <div class="tmpl-stage" id="tmplStage">
+
+          <!-- HR 人力资源 -->
+          <div class="tmpl-panel active" data-panel="hr">
+            <div class="tmpl-panel-header">
+              <div class="tmpl-panel-meta">
+                <span class="tmpl-panel-industry">👥 人力资源</span>
+                <span class="tmpl-panel-tip">← → 翻页查看更多</span>
+              </div>
+              <div class="tmpl-pager-btns">
+                <button class="tmpl-pager-btn" data-dir="-1" aria-label="上一页">&#8249;</button>
+                <span class="tmpl-pager-info"><span class="tmpl-cur">1</span> / <span class="tmpl-total">3</span></span>
+                <button class="tmpl-pager-btn" data-dir="1" aria-label="下一页">&#8250;</button>
+              </div>
+            </div>
+            <div class="tmpl-book">
+              <div class="tmpl-page active">
+                <div class="flip-doc-header">
+                  <span class="flip-doc-badge">绩效考核表</span>
+                  <span class="flip-doc-status">✓ 已填写完成</span>
+                </div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">员工姓名</td><td class="ft-val">赵明</td><td class="ft-label">考核周期</td><td class="ft-val">2025 Q2</td></tr>
+                  <tr><td class="ft-label">工作完成度</td><td class="ft-val">92 / 100</td><td class="ft-label">协作评分</td><td class="ft-val">88 / 100</td></tr>
+                  <tr><td class="ft-label">创新贡献</td><td class="ft-val">85 / 100</td><td class="ft-label">综合评级</td><td class="ft-val">A</td></tr>
+                  <tr><td class="ft-label">主管评语</td><td class="ft-val" colspan="3">工作积极主动，技术能力突出，建议重点培养。</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header">
+                  <span class="flip-doc-badge">劳动合同信息表</span>
+                  <span class="flip-doc-status">✓ 已填写完成</span>
+                </div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">甲方</td><td class="ft-val" colspan="3">XX 科技有限公司</td></tr>
+                  <tr><td class="ft-label">乙方</td><td class="ft-val">张晓明</td><td class="ft-label">身份证号</td><td class="ft-val">110***********1234</td></tr>
+                  <tr><td class="ft-label">合同类型</td><td class="ft-val">固定期限</td><td class="ft-label">合同期限</td><td class="ft-val">3 年</td></tr>
+                  <tr><td class="ft-label">起始日期</td><td class="ft-val">2025-03-01</td><td class="ft-label">终止日期</td><td class="ft-val">2028-02-28</td></tr>
+                  <tr><td class="ft-label">试用期</td><td class="ft-val">3 个月</td><td class="ft-label">税前月薪</td><td class="ft-val">¥ 18,000</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header">
+                  <span class="flip-doc-badge">离职申请表</span>
+                  <span class="flip-doc-status">✓ 已填写完成</span>
+                </div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">姓名</td><td class="ft-val">李云飞</td><td class="ft-label">工号</td><td class="ft-val">EMP-2021-088</td></tr>
+                  <tr><td class="ft-label">部门</td><td class="ft-val">市场部</td><td class="ft-label">职位</td><td class="ft-val">市场专员</td></tr>
+                  <tr><td class="ft-label">申请离职日期</td><td class="ft-val">2025-07-01</td><td class="ft-label">最后工作日</td><td class="ft-val">2025-07-31</td></tr>
+                  <tr><td class="ft-label">离职原因</td><td class="ft-val" colspan="3">个人发展规划调整，寻求新机遇</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+            </div>
+            <div class="tmpl-dots" role="tablist"></div>
+          </div><!-- /hr -->
+
+          <!-- 财务报销面板 -->
+          <div class="tmpl-panel" data-panel="finance">
+            <div class="tmpl-panel-header">
+              <div class="tmpl-panel-meta">
+                <span class="tmpl-panel-industry">💰 财务报销</span>
+                <span class="tmpl-panel-tip">← → 翻页</span>
+              </div>
+              <div class="tmpl-pager-btns">
+                <button class="tmpl-pager-btn" data-dir="-1">&#8249;</button>
+                <span class="tmpl-pager-info"><span class="tmpl-cur">1</span> / <span class="tmpl-total">3</span></span>
+                <button class="tmpl-pager-btn" data-dir="1">&#8250;</button>
+              </div>
+            </div>
+            <div class="tmpl-book">
+              <div class="tmpl-page active">
+                <div class="flip-doc-header"><span class="flip-doc-badge">费用报销申请单</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">申请人</td><td class="ft-val">李云飞</td><td class="ft-label">部门</td><td class="ft-val">市场部</td></tr>
+                  <tr><td class="ft-label">费用类型</td><td class="ft-val">差旅费</td><td class="ft-label">金额</td><td class="ft-val">¥ 3,280.00</td></tr>
+                  <tr><td class="ft-label">出发地</td><td class="ft-val">北京</td><td class="ft-label">目的地</td><td class="ft-val">上海</td></tr>
+                  <tr><td class="ft-label">事由</td><td class="ft-val" colspan="3">参加行业峰会及客户拜访</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">备用金申请表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">申请人</td><td class="ft-val">王芳</td><td class="ft-label">申请金额</td><td class="ft-val">¥ 5,000.00</td></tr>
+                  <tr><td class="ft-label">用途</td><td class="ft-val">客户接待</td><td class="ft-label">归还日期</td><td class="ft-val">2025-07-31</td></tr>
+                  <tr><td class="ft-label">审批人</td><td class="ft-val" colspan="3">财务总监 陈某</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">月度账单核对表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">核对月份</td><td class="ft-val">2025 年 6 月</td><td class="ft-label">编制人</td><td class="ft-val">赵敏</td></tr>
+                  <tr><td class="ft-label">期初余额</td><td class="ft-val">¥ 120,000</td><td class="ft-label">本月收入</td><td class="ft-val">¥ 380,000</td></tr>
+                  <tr><td class="ft-label">本月支出</td><td class="ft-val">¥ 265,000</td><td class="ft-label">期末余额</td><td class="ft-val">¥ 235,000</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+            </div>
+            <div class="tmpl-dots"></div>
+          </div>
+
+          <!-- 行政办公面板 -->
+          <div class="tmpl-panel" data-panel="admin">
+            <div class="tmpl-panel-header">
+              <div class="tmpl-panel-meta">
+                <span class="tmpl-panel-industry">🏢 行政办公</span>
+                <span class="tmpl-panel-tip">← → 翻页</span>
+              </div>
+              <div class="tmpl-pager-btns">
+                <button class="tmpl-pager-btn" data-dir="-1">&#8249;</button>
+                <span class="tmpl-pager-info"><span class="tmpl-cur">1</span> / <span class="tmpl-total">3</span></span>
+                <button class="tmpl-pager-btn" data-dir="1">&#8250;</button>
+              </div>
+            </div>
+            <div class="tmpl-book">
+              <div class="tmpl-page active">
+                <div class="flip-doc-header"><span class="flip-doc-badge">出差申请表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">申请人</td><td class="ft-val">王芳</td><td class="ft-label">出差地点</td><td class="ft-val">深圳</td></tr>
+                  <tr><td class="ft-label">天数</td><td class="ft-val">4 天</td><td class="ft-label">交通方式</td><td class="ft-val">高铁</td></tr>
+                  <tr><td class="ft-label">预计费用</td><td class="ft-val">¥ 2,100.00</td><td class="ft-label">审批人</td><td class="ft-val">陈总</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">会议室预约登记表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">预约人</td><td class="ft-val">孙建国</td><td class="ft-label">会议室</td><td class="ft-val">A203</td></tr>
+                  <tr><td class="ft-label">开始时间</td><td class="ft-val">14:00</td><td class="ft-label">结束时间</td><td class="ft-val">16:00</td></tr>
+                  <tr><td class="ft-label">会议主题</td><td class="ft-val" colspan="3">Q3 产品迭代规划评审</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">固定资产领用单</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">领用人</td><td class="ft-val">刘萍</td><td class="ft-label">资产名称</td><td class="ft-val">MacBook Pro 14"</td></tr>
+                  <tr><td class="ft-label">资产编号</td><td class="ft-val">IT-2025-0089</td><td class="ft-label">领用日期</td><td class="ft-val">2025-06-15</td></tr>
+                  <tr><td class="ft-label">用途说明</td><td class="ft-val" colspan="3">日常工作使用</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+            </div>
+            <div class="tmpl-dots"></div>
+          </div>
+          <!-- 医疗健康面板 -->
+          <div class="tmpl-panel" data-panel="medical">
+            <div class="tmpl-panel-header">
+              <div class="tmpl-panel-meta">
+                <span class="tmpl-panel-industry">🏥 医疗健康</span>
+                <span class="tmpl-panel-tip">← → 翻页</span>
+              </div>
+              <div class="tmpl-pager-btns">
+                <button class="tmpl-pager-btn" data-dir="-1">&#8249;</button>
+                <span class="tmpl-pager-info"><span class="tmpl-cur">1</span> / <span class="tmpl-total">2</span></span>
+                <button class="tmpl-pager-btn" data-dir="1">&#8250;</button>
+              </div>
+            </div>
+            <div class="tmpl-book">
+              <div class="tmpl-page active">
+                <div class="flip-doc-header"><span class="flip-doc-badge">患者基本信息登记表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">姓名</td><td class="ft-val">陈志远</td><td class="ft-label">血型</td><td class="ft-val">A 型</td></tr>
+                  <tr><td class="ft-label">联系电话</td><td class="ft-val">139-XXXX-5678</td><td class="ft-label">过敏史</td><td class="ft-val">青霉素</td></tr>
+                  <tr><td class="ft-label">就诊科室</td><td class="ft-val">内科</td><td class="ft-label">接诊医生</td><td class="ft-val">张主任</td></tr>
+                  <tr><td class="ft-label">主诉</td><td class="ft-val" colspan="3">反复头痛、失眠，持续约 2 周</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">员工健康体检登记表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">姓名</td><td class="ft-val">刘晨曦</td><td class="ft-label">体检日期</td><td class="ft-val">2025-05-20</td></tr>
+                  <tr><td class="ft-label">身高/体重</td><td class="ft-val">172 cm / 68 kg</td><td class="ft-label">血压</td><td class="ft-val">118/76</td></tr>
+                  <tr><td class="ft-label">综合结论</td><td class="ft-val" colspan="3">体检正常，建议定期复查血脂</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+            </div>
+            <div class="tmpl-dots"></div>
+          </div>
+
+          <!-- 教育培训面板 -->
+          <div class="tmpl-panel" data-panel="edu">
+            <div class="tmpl-panel-header">
+              <div class="tmpl-panel-meta">
+                <span class="tmpl-panel-industry">🎓 教育培训</span>
+                <span class="tmpl-panel-tip">← → 翻页</span>
+              </div>
+              <div class="tmpl-pager-btns">
+                <button class="tmpl-pager-btn" data-dir="-1">&#8249;</button>
+                <span class="tmpl-pager-info"><span class="tmpl-cur">1</span> / <span class="tmpl-total">2</span></span>
+                <button class="tmpl-pager-btn" data-dir="1">&#8250;</button>
+              </div>
+            </div>
+            <div class="tmpl-book">
+              <div class="tmpl-page active">
+                <div class="flip-doc-header"><span class="flip-doc-badge">学员报名登记表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">学员姓名</td><td class="ft-val">周婷婷</td><td class="ft-label">报名课程</td><td class="ft-val">高中数学强化班</td></tr>
+                  <tr><td class="ft-label">上课时间</td><td class="ft-val">周六 09:00–12:00</td><td class="ft-label">缴费</td><td class="ft-val">¥ 4,800</td></tr>
+                  <tr><td class="ft-label">家长联系</td><td class="ft-val" colspan="3">周某某 · 135-XXXX-0011</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">培训签到表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">培训主题</td><td class="ft-val" colspan="3">新员工入职合规培训</td></tr>
+                  <tr><td class="ft-label">培训日期</td><td class="ft-val">2025-07-08</td><td class="ft-label">时长</td><td class="ft-val">3 小时</td></tr>
+                  <tr><td class="ft-label">参训人数</td><td class="ft-val" colspan="3">12 人（已全部签到）</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+            </div>
+            <div class="tmpl-dots"></div>
+          </div>
+
+          <!-- 电商物流面板 -->
+          <div class="tmpl-panel" data-panel="ecom">
+            <div class="tmpl-panel-header">
+              <div class="tmpl-panel-meta">
+                <span class="tmpl-panel-industry">📦 电商物流</span>
+                <span class="tmpl-panel-tip">← → 翻页</span>
+              </div>
+              <div class="tmpl-pager-btns">
+                <button class="tmpl-pager-btn" data-dir="-1">&#8249;</button>
+                <span class="tmpl-pager-info"><span class="tmpl-cur">1</span> / <span class="tmpl-total">2</span></span>
+                <button class="tmpl-pager-btn" data-dir="1">&#8250;</button>
+              </div>
+            </div>
+            <div class="tmpl-book">
+              <div class="tmpl-page active">
+                <div class="flip-doc-header"><span class="flip-doc-badge">发货单</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">订单编号</td><td class="ft-val" colspan="3">ORD-20250710-88821</td></tr>
+                  <tr><td class="ft-label">收件人</td><td class="ft-val">冯小燕</td><td class="ft-label">电话</td><td class="ft-val">186-XXXX-3344</td></tr>
+                  <tr><td class="ft-label">商品</td><td class="ft-val">办公椅 × 2</td><td class="ft-label">物流</td><td class="ft-val">顺丰 SF1234567890</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+              <div class="tmpl-page">
+                <div class="flip-doc-header"><span class="flip-doc-badge">库存盘点表</span><span class="flip-doc-status">✓ 已填写完成</span></div>
+                <table class="flip-table">
+                  <tr><td class="ft-label">盘点日期</td><td class="ft-val">2025-06-30</td><td class="ft-label">仓库</td><td class="ft-val">上海东仓 B 区</td></tr>
+                  <tr><td class="ft-label">系统库存</td><td class="ft-val">156 件</td><td class="ft-label">实盘数量</td><td class="ft-val">154 件</td></tr>
+                  <tr><td class="ft-label">差异原因</td><td class="ft-val" colspan="3">货损，已提交损耗申请</td></tr>
+                </table>
+                <div class="tmpl-placeholder-note">占位示例 · 后续替换为真实用户模板截图</div>
+              </div>
+            </div>
+            <div class="tmpl-dots"></div>
+          </div>
+        </div><!-- /tmpl-stage -->
+      </div><!-- /tmpl-shell -->
+    </div>
+  </div>
+  <!-- 7. 桌面端更多功能 Bento Grid -->
+  <div class="tut-more-features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">桌面端功能</span>
+        <h2 class="section-title">不止于填表，智格能做更多</h2>
+        <p class="section-desc">桌面客户端深度整合 AI 能力，覆盖表单处理全流程。</p>
+      </div>
+      <div class="tut-bento reveal">
+        <div class="tut-bento-card tb-wide">
+          <div class="bento-icon-wrap"><span class="bento-icon">⚡</span></div>
+          <h3 class="bento-title">批量填写引擎</h3>
+          <p class="bento-desc">一次导入数据，同时生成数百份独立文件，支持自定义命名规则与文件夹分类。</p>
+          <span class="bento-tag">效率核心</span>
+        </div>
+        <div class="tut-bento-card tb-sm">
+          <div class="bento-icon-wrap"><span class="bento-icon">🔍</span></div>
+          <h3 class="bento-title">OCR 识别</h3>
+          <p class="bento-desc">扫描件、图片格式表单均可识别，无需手动转码。</p>
+        </div>
+        <div class="tut-bento-card tb-sm">
+          <div class="bento-icon-wrap"><span class="bento-icon">🔄</span></div>
+          <h3 class="bento-title">格式保留输出</h3>
+          <p class="bento-desc">填写完成后导出原格式，样式、签章位置完全保留。</p>
+        </div>
+        <div class="tut-bento-card tb-sm">
+          <div class="bento-icon-wrap"><span class="bento-icon">🛡️</span></div>
+          <h3 class="bento-title">本地隐私保护</h3>
+          <p class="bento-desc">所有数据在本地处理，不上传服务器，满足企业合规要求。</p>
+        </div>
+        <div class="tut-bento-card tb-sm">
+          <div class="bento-icon-wrap"><span class="bento-icon">📂</span></div>
+          <h3 class="bento-title">模板库管理</h3>
+          <p class="bento-desc">自建团队模板库，统一分发，成员一键同步最新版本。</p>
+        </div>
+        <div class="tut-bento-card tb-wide">
+          <div class="bento-icon-wrap"><span class="bento-icon">🤖</span></div>
+          <h3 class="bento-title">AI 字段推理</h3>
+          <p class="bento-desc">当数据源字段名与模板不完全匹配时，AI 自动推理映射关系，减少人工干预，准确率持续迭代提升。</p>
+          <span class="bento-tag">AI 驱动</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. 下载区域 -->
+  <div class="tut-download" id="tutorial-download">
+    <div class="container">
+      <div class="tut-dl-card reveal">
+        <div class="tut-dl-left">
+          <span class="section-tag">立即下载</span>
+          <h2 class="tut-dl-title">开始你的智能填表之旅</h2>
+          <p class="tut-dl-desc">免费下载智格桌面客户端，支持 Windows 与 macOS，开箱即用。</p>
+          <div class="tut-dl-btns">
+            <a href="#" class="tut-dl-btn">
+              <span class="tut-dl-icon">🪟</span>
+              <span class="tut-dl-btn-text">
+                <span class="tut-dl-os">Windows 版下载</span>
+                <span class="tut-dl-ver">Windows 10 / 11 · 64-bit</span>
+              </span>
+            </a>
+            <a href="#" class="tut-dl-btn">
+              <span class="tut-dl-icon">🍎</span>
+              <span class="tut-dl-btn-text">
+                <span class="tut-dl-os">macOS 版下载</span>
+                <span class="tut-dl-ver">macOS 12 Monterey 及以上</span>
+              </span>
+            </a>
+          </div>
+          <p class="tut-dl-note">当前版本 v1.0.0 · 免费使用 · 无需注册即可体验基础功能</p>
+        </div>
+        <div class="tut-dl-right">
+          <div class="tut-dl-mockup">
+            <div class="tut-mockup-bar">
+              <span class="traffic-light tl-red"></span>
+              <span class="traffic-light tl-yellow"></span>
+              <span class="traffic-light tl-green"></span>
+              <span class="tut-mockup-label">智格 · 智能填表</span>
+            </div>
+            <div class="tut-mockup-body">
+              <div class="tut-mockup-sidebar">
+                <div class="mock-side-item active">📋 我的模板</div>
+                <div class="mock-side-item">📂 最近文件</div>
+                <div class="mock-side-item">⚙️ 设置</div>
+              </div>
+              <div class="tut-mockup-content">
+                <div class="mock-content-header">入职登记表 · 批量填写</div>
+                <div class="mock-progress-row">
+                  <span>已完成</span>
+                  <div class="mock-prog-bar"><div class="mock-prog-fill" style="width:78%"></div></div>
+                  <span>78%</span>
+                </div>
+                <div class="mock-file-list">
+                  <div class="mock-file done">✓ 张晓明_入职登记表.docx</div>
+                  <div class="mock-file done">✓ 李云飞_入职登记表.docx</div>
+                  <div class="mock-file active">⏳ 王芳_入职登记表.docx</div>
+                  <div class="mock-file">— 赵明_入职登记表.docx</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</section>
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer class="footer" id="download">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <!-- [LOGO PLACEHOLDER] -->
+      <div class="logo-placeholder small">
+        <span class="logo-diamond">◆</span>
+        <span class="logo-wordmark">智格</span>
+      </div>
+      <p class="footer-tagline"><!-- [Slogan PLACEHOLDER] -->[品牌 Slogan 待填入]</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>产品</h5>
+        <a href="#features">功能介绍</a>
+        <a href="#how">操作流程</a>
+        <a href="#experience">立即体验</a>
+      </div>
+      <div class="footer-col">
+        <h5>公司</h5>
+        <a href="#about">关于我们</a>
+        <a href="#">新闻动态</a>
+        <a href="#">加入我们</a><!-- [招聘链接 PLACEHOLDER] -->
+      </div>
+      <div class="footer-col">
+        <h5>支持</h5>
+        <a href="#">帮助中心</a><!-- [帮助文档 PLACEHOLDER] -->
+        <a href="#">联系我们</a><!-- [联系方式 PLACEHOLDER] -->
+        <a href="#">隐私政策</a>
+      </div>
+    </div>
+    <div class="footer-download">
+      <p class="footer-dl-title">下载客户端</p>
+      <!-- [下载链接 PLACEHOLDER] 后续替换为真实安装包链接 -->
+      <a href="#" class="btn-dl-platform">Windows 版下载</a>
+      <a href="#" class="btn-dl-platform">macOS 版下载</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 智格. 保留所有权利.&nbsp;&nbsp;<!-- [ICP 备案号 PLACEHOLDER] -->[ICP 备案号待填入]</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
